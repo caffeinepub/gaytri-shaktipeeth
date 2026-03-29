@@ -606,8 +606,8 @@ function AartiPanel({ lang }: { lang: Lang }) {
     e.preventDefault();
     try {
       await update.mutateAsync({
-        morningTime: morning || "6:00 AM",
-        eveningTime: evening || "7:00 PM",
+        morningTime: morning || "5:00 AM",
+        eveningTime: evening || "5:00 PM",
       });
       toast.success(`${tr.update} ✓`);
     } catch {
@@ -636,7 +636,7 @@ function AartiPanel({ lang }: { lang: Lang }) {
                   data-ocid="aarti.morning.input"
                   value={morning}
                   onChange={(e) => setMorning(e.target.value)}
-                  placeholder="6:00 AM"
+                  placeholder="5:00 AM"
                 />
               </div>
               <div>
@@ -645,7 +645,7 @@ function AartiPanel({ lang }: { lang: Lang }) {
                   data-ocid="aarti.evening.input"
                   value={evening}
                   onChange={(e) => setEvening(e.target.value)}
-                  placeholder="7:00 PM"
+                  placeholder="5:00 PM"
                 />
               </div>
               <Button

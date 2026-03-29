@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import BookingModal, { type BookableService } from "../components/BookingModal";
 import {
@@ -218,6 +219,8 @@ function formatDate(ts: bigint, lang: Lang): string {
 const UPI_ID = "20260231033452-iservuqrsbrp@cbin";
 const QR_IMG =
   "/assets/uploads/img20260327164955-019d2fbc-e3b6-7449-a3c0-b810b9eed941-1.jpg";
+const TRUSTEE_PHOTO =
+  "/assets/uploads/img-20260329-wa0007-019d381e-7575-70bb-8bca-a83d7d80483e-1.jpg";
 
 function DonationSection({ lang }: { lang: Lang }) {
   const tr = t[lang];
@@ -532,6 +535,65 @@ function DonationSection({ lang }: { lang: Lang }) {
   );
 }
 
+const WebsiteQRCode = ({ lang }: { lang: Lang }) => {
+  const tr = t[lang];
+  const url = window.location.origin;
+  const handleDownload = () => {
+    const canvas = document.querySelector(
+      "#website-qr-canvas canvas",
+    ) as HTMLCanvasElement;
+    if (!canvas) {
+      const svgEl = document.querySelector(
+        "#website-qr-canvas svg",
+      ) as SVGElement;
+      if (!svgEl) return;
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const svgBlob = new Blob([svgData], {
+        type: "image/svg+xml;charset=utf-8",
+      });
+      const url2 = URL.createObjectURL(svgBlob);
+      const a = document.createElement("a");
+      a.href = url2;
+      a.download = "gayatri-mandir-qr.svg";
+      a.click();
+      URL.revokeObjectURL(url2);
+      return;
+    }
+    const link = document.createElement("a");
+    link.download = "gayatri-mandir-qr.png";
+    link.href = canvas.toDataURL();
+    link.click();
+  };
+  return (
+    <div className="flex flex-col items-center gap-6">
+      <div
+        id="website-qr-canvas"
+        className="p-4 bg-white border-4 border-primary rounded-2xl shadow-temple"
+      >
+        <QRCodeSVG
+          value={url}
+          size={220}
+          fgColor="#b45309"
+          bgColor="#ffffff"
+          level="H"
+          includeMargin
+        />
+      </div>
+      <div className="text-center">
+        <p className="text-sm text-muted-foreground mb-1 font-mono break-all">
+          {url}
+        </p>
+      </div>
+      <Button
+        onClick={handleDownload}
+        className="saffron-gradient text-white font-semibold px-6 py-2 rounded-full"
+      >
+        📥 {tr.qrDownload}
+      </Button>
+    </div>
+  );
+};
+
 export default function HomePage({ lang, setLang }: Props) {
   const tr = t[lang];
   const [menuOpen, setMenuOpen] = useState(false);
@@ -547,8 +609,8 @@ export default function HomePage({ lang, setLang }: Props) {
     useAllGalleryItems();
   const { data: announcements } = useAllAnnouncements();
 
-  const morning = aartiTimings?.morningTime ?? "6:00 AM";
-  const evening = aartiTimings?.eveningTime ?? "7:00 PM";
+  const morning = aartiTimings?.morningTime ?? "5:00 AM";
+  const evening = aartiTimings?.eveningTime ?? "5:00 PM";
 
   const scrollTo = (id: string) => {
     document
@@ -669,7 +731,7 @@ export default function HomePage({ lang, setLang }: Props) {
         className="relative min-h-screen flex items-center justify-center"
         style={{
           backgroundImage:
-            "url('/assets/uploads/img20260327171057-019d2fa8-f7eb-762b-92df-88878a3ee5dc-1.jpg')",
+            "url('/assets/uploads/img20260327170933-019d3828-6c25-7226-8448-17d3bab87103-1.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundAttachment: "fixed",
@@ -749,8 +811,12 @@ export default function HomePage({ lang, setLang }: Props) {
                 </p>
                 <Card className="card-temple bg-accent/40">
                   <CardContent className="pt-5 flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full saffron-gradient flex items-center justify-center text-white flex-shrink-0">
-                      <User size={24} />
+                    <div className="w-14 h-14 rounded-full flex-shrink-0 overflow-hidden border-2 border-primary/30">
+                      <img
+                        src={TRUSTEE_PHOTO}
+                        alt="Shree Shambhu Panday"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                     <div>
                       <div className="text-xs text-muted-foreground uppercase tracking-wider mb-0.5">
@@ -765,7 +831,7 @@ export default function HomePage({ lang, setLang }: Props) {
               </div>
               <div className="relative">
                 <img
-                  src="/assets/uploads/img20260327171057-019d2fa8-f7eb-762b-92df-88878a3ee5dc-1.jpg"
+                  src={TRUSTEE_PHOTO}
                   alt={tr.deityPhoto}
                   className="rounded-xl w-full object-cover shadow-temple border-2 border-primary/20"
                   style={{ maxHeight: 380 }}
@@ -806,8 +872,8 @@ export default function HomePage({ lang, setLang }: Props) {
                     <Card className="card-temple h-full flex flex-col hover:shadow-temple transition-all hover:-translate-y-1 bg-card">
                       <CardHeader className="pb-3">
                         <div className="flex items-start justify-between gap-2">
-                          <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
-                            <Icon size={26} className="text-orange-500" />
+                          <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                            <Icon size={26} className="text-red-900" />
                           </div>
                           {service.price != null ? (
                             <Badge className="saffron-gradient text-white border-0 font-bold">
@@ -1018,7 +1084,7 @@ export default function HomePage({ lang, setLang }: Props) {
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   <GalleryCard
-                    imgUrl="/assets/uploads/img20260327171057-019d2fa8-f7eb-762b-92df-88878a3ee5dc-1.jpg"
+                    imgUrl="/assets/uploads/img20260327170933-019d3828-6c25-7226-8448-17d3bab87103-1.jpg"
                     title={tr.deityPhoto}
                     caption={tr.deityCaption}
                     index={1}
@@ -1163,6 +1229,28 @@ export default function HomePage({ lang, setLang }: Props) {
 
       {/* Donation Section */}
       <DonationSection lang={lang} />
+
+      {/* QR Code Section */}
+      <section id="qr-code" className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <SectionDivider symbol="📱" />
+            <h2 className="font-serif text-4xl text-primary text-center mb-3">
+              {tr.qrTitle}
+            </h2>
+            <p className="text-center text-muted-foreground mb-8">
+              {tr.qrDesc}
+            </p>
+            <SectionDivider />
+            <WebsiteQRCode lang={lang} />
+          </motion.div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="saffron-gradient text-white">
